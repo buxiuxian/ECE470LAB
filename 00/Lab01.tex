@@ -1,0 +1,77 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,
+	urlcolor=blue
+}
+
+\begin{document}
+	
+	%==================== HEADER ====================
+	\begin{center}
+		\textbf{\LARGE ECE 470: Lab 1 -- Robot Programming I: UR3} \\
+		\vspace{0.3cm}
+		\textbf{Name:} Hao Liu \\
+		\textbf{NetID:} hao25 \\
+		\textbf{Partner:} Zihao Wu/Tianxi Zhu \\
+		\textbf{Section:} Thursday 13PM \\
+		\textbf{Date Submitted:} October, 11, 2025
+	\end{center}
+	
+	\vspace{0.5cm}
+	\hrule
+	\vspace{0.5cm}
+	
+	%==================== INTRODUCTION ====================
+	\section{Introduction}
+	The objective of this lab is to program the UR3 robot arm using the teach pendant to solve the three-block Tower of Hanoi puzzle. The Tower of Hanoi problem requires moving three blocks from one tower to another following these rules: only one block may be moved at a time, and no larger block can be placed on top of a smaller one. This experiment helps students understand linear and circular motion commands, which will be used in future ROS-based programming labs.
+	
+	\section{Method}
+	Three tower bases were selected and marked on the robot table using colored tape. The initial position (Tower A) and final position (Tower C) were chosen for the Tower of Hanoi task, while Tower B served as the auxiliary tower. The robot was programmed using the UR3 teach pendant with high-level motion commands.
+	
+	\begin{itemize}
+		\item \textbf{MoveL} was used for straight-line motion between waypoints to ensure vertical lift and placement.
+		\item \textbf{MoveP} was used to perform a half-circular motion when transferring the top block between two towers.
+		\item Intermediate waypoints were added above each tower to prevent collisions with the blocks.
+		\item The robot tool center point (TCP) was kept constant during circular movement to ensure smooth arcs.
+	\end{itemize}
+	
+	\section{Results and Discussion}
+	The robot successfully executed the Tower of Hanoi task, transferring all three blocks from the starting tower to the destination tower. The motion sequence followed the legal Hanoi rules, with one block moved at a time.
+	
+	The \textbf{MoveL} command provided precise vertical control for picking and placing, while \textbf{MoveP} allowed smoother transitions between towers. The half-circular motion maintained the TCP’s constant speed and reduced jerk during movement.
+	
+	The blocks remained aligned after each placement, demonstrating accurate positioning. Minor deviations were corrected by refining waypoint heights and speeds.
+	
+	\begin{table}[h!]
+		\centering
+		\caption{Comparison of MoveJ, MoveL, and MoveP Commands}
+		\begin{tabular}{@{}lll@{}}
+			\toprule
+			Command & Path Type & Typical Use \\
+			\midrule
+			MoveJ & Joint-space & Fast motion between positions \\
+			MoveL & Linear & Precise straight-line movements \\
+			MoveP & Process (circular) & Continuous curved or circular paths \\
+			\bottomrule
+		\end{tabular}
+		\label{tab:moves}
+	\end{table}
+
+	\section{Conclusion}
+	Through this lab, I learned how to create and execute programs on the UR3 using the teach pendant. I gained a better understanding of the different motion commands (MoveJ, MoveL, MoveP) and how to combine them effectively for smooth robotic motion. The experiment emphasized the importance of accurate waypoint placement and collision-free path planning. This hands-on experience provided a solid foundation for future robot programming using ROS.
+	
+	\section{References}
+	\begin{enumerate}
+		\item UR3 Owner's Manual, Universal Robots. Available at: \url{https://www.universal-robots.com/download/?option=52870#section52851}
+		\item UR3 Software Manual, Universal Robots. Available at: \url{https://www.universal-robots.com/download/?option=53077#section53064}
+		\item Universal Robots Academy. \url{https://www.universal-robots.com/academy/}
+	\end{enumerate}
+	
+\end{document}
